@@ -382,8 +382,7 @@ Every milestone ends with: verify build + typecheck, verify success criteria, at
 push. **One logical change per commit** — never mix logic/styling/refactor/deps. Short
 imperative messages (`phase-2.5-...` / `rc#-...`). Maintain the CHANGELOG table in CONTEXT.md
 (milestone, hash, date, summary, rollback); use `(this commit)` as the placeholder and
-back-fill the previous hash in the next commit. End commit messages with
-`Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>`. Commit/push only when the user asks;
+back-fill the previous hash in the next commit. Commit/push only when the user asks;
 branch off `main` if needed. Verify visual milestones with real-browser screenshots across all
 three fates (Oxygen / London / Fox) before claiming done.
 
