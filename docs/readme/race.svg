@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-label="GPT-2 small finishing the sentence: The trophy didn't fit in the suitcase because it was too. Its leading guess goes from much, to close, to small, and only at the last of twelve layers to big.">
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.c{fill:none;stroke:#8d9099;stroke-width:1.6;opacity:.55}.r{stroke:#d9dbe0;stroke-width:2.2;opacity:.9}.w{stroke:#f2b33d;stroke-width:4;opacity:1}
+.g{clip-path:inset(0 0 0 0);animation:run 9s linear infinite}
+@keyframes run{0%{clip-path:inset(-20px 100% -20px 0)}62%,100%{clip-path:inset(-20px 0 -20px 0)}}
+.p{animation:head 9s linear infinite}@keyframes head{0%{transform:translateX(0)}62%,100%{transform:translateX(810px)}}
+.say{opacity:0;animation:9s linear infinite}.end{animation:end 9s linear infinite}@keyframes end{0%,61%{opacity:0}64%,97%{opacity:1}100%{opacity:1}}
+
+@keyframes s0{0%,0.00%{opacity:1}0.00%,33.80%{opacity:1}33.82%,100%{opacity:0}}.s0{animation-name:s0}
+
+@keyframes s1{0%,33.81%{opacity:0}33.82%,56.34%{opacity:1}56.36%,100%{opacity:0}}.s1{animation-name:s1}
+
+@keyframes s2{0%,56.35%{opacity:0}56.36%,61.98%{opacity:1}62.00%,100%{opacity:0}}.s2{animation-name:s2}
+
+@keyframes s3{0%,61.99%{opacity:0}62.00%,100.00%{opacity:1}}.s3{animation-name:s3}
+
+@media (prefers-reduced-motion:reduce){.g,.p,.say,.end{animation:none}.g{clip-path:none}.p{transform:translateX(810px)}.s3{opacity:1}}
+</style>
+<rect width="1200" height="520" rx="18" fill="#08090b"/>
+<text x="70" y="50" font-size="19" fill="#9a9da5">The trophy didn’t fit in the suitcase because it was too</text>
+<text class="say s0" x="742" y="51" font-size="25" font-weight="700" fill="#e9eaee">much</text>
+<text class="say s1" x="742" y="51" font-size="25" font-weight="700" fill="#e9eaee">close</text>
+<text class="say s2" x="742" y="51" font-size="25" font-weight="700" fill="#e9eaee">small</text>
+<text class="say s3" x="742" y="51" font-size="25" font-weight="700" fill="#f2b33d">big</text>
+<text x="70" y="452" font-size="14" text-anchor="middle" fill="#6d7078">0</text>
+<text x="144" y="452" font-size="14" text-anchor="middle" fill="#6d7078">1</text>
+<text x="217" y="452" font-size="14" text-anchor="middle" fill="#6d7078">2</text>
+<text x="291" y="452" font-size="14" text-anchor="middle" fill="#6d7078">3</text>
+<text x="365" y="452" font-size="14" text-anchor="middle" fill="#6d7078">4</text>
+<text x="438" y="452" font-size="14" text-anchor="middle" fill="#6d7078">5</text>
+<text x="512" y="452" font-size="14" text-anchor="middle" fill="#6d7078">6</text>
+<text x="585" y="452" font-size="14" text-anchor="middle" fill="#6d7078">7</text>
+<text x="659" y="452" font-size="14" text-anchor="middle" fill="#6d7078">8</text>
+<text x="733" y="452" font-size="14" text-anchor="middle" fill="#6d7078">9</text>
+<text x="806" y="452" font-size="14" text-anchor="middle" fill="#6d7078">10</text>
+<text x="880" y="452" font-size="14" text-anchor="middle" fill="#f2b33d">11</text>
+<line x1="70" x2="880" y1="420.5" y2="420.5" stroke="#24262b"/><text x="475.0" y="484" font-size="14" text-anchor="middle" fill="#6d7078">layer</text><g class="g">
+
+<path class="c r" d="M70.0,401.3 C94.5,401.3 119.1,407.4 143.6,409.2 C168.2,411.1 192.7,412.4 217.3,412.4 C241.8,412.4 266.4,412.4 290.9,412.4 C315.5,412.4 340.0,416.2 364.5,416.2 C389.1,416.2 413.6,416.2 438.2,416.2 C462.7,416.2 487.3,413.4 511.8,413.4 C536.4,413.4 560.9,416.2 585.5,416.2 C610.0,416.2 634.5,406.4 659.1,397.5 C683.6,388.5 708.2,397.9 732.7,362.6 C757.3,327.2 781.8,185.3 806.4,185.3 C830.9,185.3 855.5,246.4 880.0,246.4"/>
+<path class="c" d="M70.0,403.8 C94.5,403.8 119.1,407.8 143.6,409.2 C168.2,410.6 192.7,411.7 217.3,412.4 C241.8,413.1 266.4,412.8 290.9,413.4 C315.5,414.0 340.0,416.2 364.5,416.2 C389.1,416.2 413.6,416.2 438.2,416.2 C462.7,416.2 487.3,413.4 511.8,413.4 C536.4,413.4 560.9,416.2 585.5,416.2 C610.0,416.2 634.5,415.4 659.1,407.4 C683.6,399.3 708.2,395.3 732.7,367.8 C757.3,340.2 781.8,242.0 806.4,242.0 C830.9,242.0 855.5,286.9 880.0,286.9"/>
+<path class="c" d="M70.0,179.0 C94.5,179.0 119.1,192.1 143.6,177.8 C168.2,163.6 192.7,93.6 217.3,93.6 C241.8,93.6 266.4,125.4 290.9,143.6 C315.5,161.8 340.0,202.8 364.5,202.8 C389.1,202.8 413.6,197.5 438.2,197.5 C462.7,197.5 487.3,325.5 511.8,325.5 C536.4,325.5 560.9,296.2 585.5,296.2 C610.0,296.2 634.5,328.0 659.1,339.9 C683.6,351.8 708.2,360.6 732.7,367.6 C757.3,374.6 781.8,382.1 806.4,382.1 C830.9,382.1 855.5,377.4 880.0,377.4"/>
+<path class="c" d="M70.0,378.1 C94.5,378.1 119.1,353.7 143.6,353.7 C168.2,353.7 192.7,365.8 217.3,365.8 C241.8,365.8 266.4,353.8 290.9,341.8 C315.5,329.9 340.0,294.2 364.5,294.2 C389.1,294.2 413.6,296.4 438.2,296.4 C462.7,296.4 487.3,251.0 511.8,220.9 C536.4,190.9 560.9,116.1 585.5,116.1 C610.0,116.1 634.5,141.1 659.1,153.8 C683.6,166.6 708.2,156.9 732.7,192.6 C757.3,228.4 781.8,336.9 806.4,368.3 C830.9,399.7 855.5,381.1 880.0,381.1"/>
+<path class="c" d="M70.0,409.2 C94.5,409.2 119.1,408.7 143.6,408.0 C168.2,407.2 192.7,405.6 217.3,404.8 C241.8,403.9 266.4,403.0 290.9,403.0 C315.5,403.0 340.0,405.2 364.5,405.2 C389.1,405.2 413.6,402.8 438.2,401.3 C462.7,399.8 487.3,398.5 511.8,396.2 C536.4,393.9 560.9,413.5 585.5,387.7 C610.0,361.9 634.5,272.9 659.1,241.5 C683.6,210.0 708.2,198.9 732.7,198.9 C757.3,198.9 781.8,239.3 806.4,269.9 C830.9,300.5 855.5,382.7 880.0,382.7"/>
+<path class="c" d="M70.0,292.8 C94.5,292.8 119.1,236.5 143.6,236.5 C168.2,236.5 192.7,333.0 217.3,333.0 C241.8,333.0 266.4,330.0 290.9,327.4 C315.5,324.7 340.0,325.3 364.5,317.3 C389.1,309.2 413.6,279.2 438.2,279.2 C462.7,279.2 487.3,313.2 511.8,313.2 C536.4,313.2 560.9,303.8 585.5,303.8 C610.0,303.8 634.5,298.6 659.1,308.6 C683.6,318.7 708.2,349.9 732.7,364.0 C757.3,378.1 781.8,393.3 806.4,393.3 C830.9,393.3 855.5,383.5 880.0,383.5"/>
+<path class="c" d="M70.0,404.8 C94.5,404.8 119.1,407.7 143.6,403.0 C168.2,398.2 192.7,382.7 217.3,376.1 C241.8,369.4 266.4,383.4 290.9,363.2 C315.5,343.0 340.0,254.7 364.5,254.7 C389.1,254.7 413.6,285.4 438.2,285.4 C462.7,285.4 487.3,259.7 511.8,259.7 C536.4,259.7 560.9,360.7 585.5,385.1 C610.0,409.5 634.5,402.0 659.1,406.3 C683.6,410.5 708.2,409.0 732.7,410.7 C757.3,412.3 781.8,416.2 806.4,416.2 C830.9,416.2 855.5,411.5 880.0,411.5"/>
+<path class="c w" d="M70.0,406.8 C94.5,406.8 119.1,410.7 143.6,410.7 C168.2,410.7 192.7,409.6 217.3,409.2 C241.8,408.9 266.4,408.6 290.9,408.6 C315.5,408.6 340.0,412.4 364.5,413.4 C389.1,414.4 413.6,414.6 438.2,414.6 C462.7,414.6 487.3,413.4 511.8,413.4 C536.4,413.4 560.9,416.2 585.5,416.2 C610.0,416.2 634.5,412.7 659.1,408.6 C683.6,404.5 708.2,406.8 732.7,391.5 C757.3,376.2 781.8,347.9 806.4,316.7 C830.9,285.5 855.5,204.4 880.0,204.4"/></g>
+<g class="p"><line x1="70" x2="70" y1="74" y2="420" stroke="#f2b33d" opacity=".35"/></g><g class="end">
+<circle cx="880" cy="204.4" r="6" fill="#f2b33d"/><text x="914" y="218.5" font-size="44" font-weight="700" fill="#f2b33d">big</text><text x="1140" y="209.4" font-size="16" text-anchor="end" fill="#f2b33d">32%</text>
+<circle cx="880" cy="246.4" r="4" fill="#d9dbe0"/><text x="914" y="254.1" font-size="24" font-weight="400" fill="#d9dbe0">small</text><text x="1140" y="251.4" font-size="16" text-anchor="end" fill="#d9dbe0">21%</text>
+<circle cx="880" cy="286.9" r="4" fill="#8d9099"/><text x="914" y="292.6" font-size="18" font-weight="400" fill="#8d9099">large</text><text x="1140" y="291.9" font-size="16" text-anchor="end" fill="#8d9099">12%</text>
+</g></svg>
