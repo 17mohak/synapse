@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 
-import { CROWD, type Fate } from "./fates-data";
+import { type Fate } from "./fates-data";
 
 // A small, honest sparkline of one fate: the faint crowd, the nearest rival in
 // ash, and the answer in gold with a soft luminance, all on the same square-root
@@ -35,24 +35,24 @@ function smoothPath(pts: [number, number][]): string {
 }
 
 export default function MiniClimb({ fate }: { fate: Fate }) {
-  const { winner, rival, crestLayer, tone } = fate;
+  const { winner, rival, crowd, crestLayer, tone } = fate;
 
   const geom = useMemo(() => {
-    const peak = Math.max(...winner.probs, ...rival.probs, 0.01);
+    const peak = Math.max(...winner.probs, ...rival.probs, ...crowd.flat(), 0.01);
     const y0 = H - PAD.b;
     const y1 = PAD.t;
     const yAt = (p: number) => y0 - Math.sqrt(Math.max(0, p) / peak) * (y0 - y1);
     const toPts = (probs: number[]): [number, number][] =>
       probs.map((p, i) => [xAt(i), yAt(p)]);
     return {
-      crowd: CROWD.map((c) => smoothPath(toPts(c))),
+      crowd: crowd.map((c) => smoothPath(toPts(c))),
       rival: smoothPath(toPts(rival.probs)),
       winner: smoothPath(toPts(winner.probs)),
       winnerEnd: [xAt(N - 1), yAt(winner.probs[N - 1])] as [number, number],
       rivalEnd: [xAt(N - 1), yAt(rival.probs[N - 1])] as [number, number],
       cursorX: xAt(crestLayer),
     };
-  }, [winner, rival, crestLayer]);
+  }, [winner, rival, crowd, crestLayer]);
 
   return (
     <svg
