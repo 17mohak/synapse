@@ -1,8 +1,8 @@
 // Typed wrappers over the Synapse backend (FastAPI). Shapes mirror the API
 // contract in CONTEXT.md sec. 6. Requests go through the Vite dev proxy at
-// `/api` (see vite.config.ts), so the backend origin stays out of this file.
+// `/api` (see vite.config.ts); a production build sets VITE_API_URL instead.
 
-const BASE = "/api";
+const BASE: string = import.meta.env.VITE_API_URL ?? "/api";
 
 /** One predicted token and its probability. */
 export interface TokenPrediction {
@@ -63,7 +63,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
   } catch {
     // Network / proxy failure — backend almost certainly not running.
     throw new ApiError(
-      "Could not reach the backend. Is the FastAPI server running on port 8000?",
+      import.meta.env.DEV
+        ? "Could not reach the backend. Is the FastAPI server running on port 8000?"
+        : "Could not reach the model. Please try again in a moment.",
       0,
     );
   }
@@ -87,6 +89,11 @@ export function analyze(prompt: string): Promise<AnalyzeResponse> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ prompt }),
   });
+}
+
+/** Wake the backend while the visitor is still typing: it sleeps when unused. */
+export function wake(): void {
+  void fetch(`${BASE}/health`).catch(() => {});
 }
 
 export { ApiError };

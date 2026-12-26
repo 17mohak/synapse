@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-import type { AnalyzeResponse } from "../api/client";
+import { wake, type AnalyzeResponse } from "../api/client";
 import { useStore } from "../state/store";
 import ClimbView from "../components/ClimbView";
 import { deriveVerdict } from "../components/climbEvents";
@@ -36,6 +36,7 @@ export default function Organism() {
   const setPlayState = useStore((s) => s.setPlayState);
   const storeResult = useStore((s) => s.result);
   const storeStatus = useStore((s) => s.status);
+  const storeError = useStore((s) => s.error);
   const setFocusMode = useStore((s) => s.setFocusMode);
 
   const [traces, setTraces] = useState<Trace[]>([]);
@@ -49,7 +50,17 @@ export default function Organism() {
   const [field, setField] = useState("");
   const [dirty, setDirty] = useState(false);
   const [shownPrompt, setShownPrompt] = useState(""); // the sentence the model is completing (live)
+  const [waking, setWaking] = useState(false); // a live run is taking long: the backend was asleep
   const reduced = useRef(prefersReduced());
+
+  useEffect(() => {
+    if (storeStatus !== "loading") return;
+    const t = window.setTimeout(() => setWaking(true), 2500);
+    return () => {
+      window.clearTimeout(t);
+      setWaking(false);
+    };
+  }, [storeStatus]);
 
   // Load the recorded runs.
   useEffect(() => {
@@ -87,7 +98,9 @@ export default function Organism() {
   }, [idx, current, dirty, userMode]);
 
   function seize() {
-    if (!seized && !userMode) setSeized(true);
+    if (seized || userMode) return;
+    setSeized(true);
+    wake();
   }
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -114,14 +127,17 @@ export default function Organism() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [seized, userMode]);
 
+  const loading = storeStatus === "loading";
+  const failed = userMode && storeStatus === "error";
   const live = userMode
     ? storeStatus === "loading"
       ? "running"
-      : "live"
+      : failed
+        ? "yours"
+        : "live"
     : seized
       ? "yours"
       : phase;
-  const loading = storeStatus === "loading";
 
   // The model's act, made legible: the given sentence and the word it predicts.
   // The predicted token is the same winner the chart's Standing resolves to
@@ -132,7 +148,7 @@ export default function Organism() {
   const prediction = result?.trajectories?.length
     ? deriveVerdict(result.trajectories)[0]?.token.trim() ?? ""
     : "";
-  const resolved = userMode ? !loading && !!storeResult : phase === "standing";
+  const resolved = userMode ? !loading && !failed && !!storeResult : phase === "standing";
 
   return (
     <section className="organism" id="explore" aria-label="Synapse — a transformer thinking">
@@ -179,7 +195,7 @@ export default function Organism() {
           {result ? (
             <ClimbView result={result} variant="hero" chrome={false} readout={false} />
           ) : (
-            <div className="organism__warming" aria-hidden="true" />
+            <div className="organism__warming" />
           )}
         </div>
       </div>
@@ -206,6 +222,11 @@ export default function Organism() {
         <div className="organism__rail-aside">
           {userMode || seized ? (
             <>
+              {(waking || failed) && (
+                <p className="organism__honest" role="status">
+                  {failed ? storeError : "Waking the model. The first run after a quiet spell can take half a minute."}
+                </p>
+              )}
               <button className="organism__resume" type="button" onClick={resume}>
                 <span className="organism__resume-icon" aria-hidden="true">←</span>
                 back to the live feed
