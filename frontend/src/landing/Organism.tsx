@@ -224,7 +224,7 @@ export default function Organism() {
             <>
               {(waking || failed) && (
                 <p className="organism__honest" role="status">
-                  {failed ? storeError : "Waking the model. The first run after a quiet spell can take half a minute."}
+                  {failed ? storeError : "Waking the model. The first run after a quiet spell can take about 40 seconds."}
                 </p>
               )}
               <button className="organism__resume" type="button" onClick={resume}>
