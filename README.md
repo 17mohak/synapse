@@ -1,12 +1,12 @@
 <p align="center">
-  <a href="https://synapse-gpt2.web.app"><img src="docs/readme/race.svg" width="100%" alt="An animated replay of GPT-2 finishing a sentence. Its leading guess moves from much, to close, to small, and only at the last of twelve layers to big."></a>
+  <a href="https://synapse.mohak.codes"><img src="docs/readme/race.svg" width="100%" alt="An animated replay of GPT-2 finishing a sentence. Its leading guess moves from much, to close, to small, and only at the last of twelve layers to big."></a>
 </p>
 
 <h1 align="center">Synapse</h1>
 
 <p align="center"><b>A language model gives you one word. Synapse shows you the argument it had first.</b></p>
 
-<p align="center"><a href="https://synapse-gpt2.web.app"><b>Give it a sentence →</b></a></p>
+<p align="center"><a href="https://synapse.mohak.codes"><b>Give it a sentence →</b></a></p>
 
 ---
 
@@ -95,7 +95,7 @@ The page is on Firebase Hosting; the model is on Cloud Run, asleep when nobody i
 ```bash
 gcloud run deploy synapse-api --source backend --region asia-south1 --allow-unauthenticated \
   --cpu 2 --memory 4Gi --concurrency 4 --min-instances 0 --max-instances 1 --cpu-boost \
-  --set-env-vars "^;^ALLOWED_ORIGINS=https://synapse-gpt2.web.app,http://localhost:5173"
+  --set-env-vars "^;^ALLOWED_ORIGINS=https://synapse.mohak.codes,https://synapse.mohak.codes,http://localhost:5173"
 cd frontend && VITE_API_URL=<the service URL> npm run build && cd ..
 npx firebase-tools deploy --only hosting --project <firebase project>
 ```
