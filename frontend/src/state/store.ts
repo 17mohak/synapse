@@ -29,7 +29,8 @@ interface SynapseState {
    *  the belief leaderboard), or null. Shared so the chart and rail cross-light. */
   hoveredToken: string | null;
 
-  runAnalyze: (prompt: string) => Promise<void>;
+  /** `auto` marks the run the page starts by itself, which is not counted. */
+  runAnalyze: (prompt: string, auto?: boolean) => Promise<void>;
   setSelectedLayer: (layer: number | null) => void;
   setPlayheadLayer: (layer: number) => void;
   setPlayState: (state: "idle" | "sweeping") => void;
@@ -50,12 +51,13 @@ export const useStore = create<SynapseState>((set) => ({
   focusMode: false,
   hoveredToken: null,
 
-  runAnalyze: async (prompt: string) => {
+  runAnalyze: async (prompt: string, auto = false) => {
     const trimmed = prompt.trim();
     if (!trimmed) return;
     set({ status: "loading", error: null, selectedLayer: null });
     try {
       const result = await analyze(trimmed);
+      if (!auto) window.mohakTrack?.("prompt-run");
       // A new analysis begins in the sweeping state so the very first render is
       // not a stale "idle" frame: that frame would otherwise reveal the thesis
       // early and let the scrub effect override the sweep's opening. ClimbView's

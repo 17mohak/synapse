@@ -26,7 +26,7 @@ export default function Hero() {
     const fire = () => {
       if (firedRef.current) return;
       firedRef.current = true;
-      void runAnalyze(BOOT_PROMPT);
+      void runAnalyze(BOOT_PROMPT, true);
     };
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       fire();
@@ -76,6 +76,7 @@ export default function Hero() {
         <button
           type="button"
           className="hero__cta reveal reveal--chrome"
+          data-track="deep-dive"
           style={v(6)}
           onClick={() => setFocusMode(true)}
         >

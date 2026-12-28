@@ -234,7 +234,7 @@ export default function Organism() {
               {/* Lean in: the same instrument, full attention. Only meaningful once a
                   real result is in the store (after a live run). */}
               {userMode && storeResult && (
-                <button className="organism__deepen" type="button" onClick={() => setFocusMode(true)}>
+                <button className="organism__deepen" type="button" data-track="deep-dive" onClick={() => setFocusMode(true)}>
                   open the full instrument
                 </button>
               )}
